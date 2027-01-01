@@ -249,9 +249,9 @@ a generated `.dyr` file who wonders what the rest of it is:
   99 Hz / 999 s.
 
   **How the app drives it.** Presets whose source publishes a complete
-  frequency table - PJM's LCL proposal and NERC PRC-029-1 (Attachment 2,
-  Table 3: continuous 58.8-61.2 Hz, 299 s down to 57.0 Hz / up to 61.8 Hz,
-  may trip beyond) - carry it as `RideThroughPreset.frequency_ride_through`,
+  frequency table - ERCOT NOG 2.15 (§2.6.4, Table A), PJM's LCL proposal and
+  NERC PRC-029-1 (Attachment 2, Table 3: continuous 58.8-61.2 Hz, 299 s down
+  to 57.0 Hz / up to 61.8 Hz, may trip beyond) - carry it as `RideThroughPreset.frequency_ride_through`,
   and `presets.ridethrough.frequency_trip_points()` collapses it to the one
   point per direction the model holds: arm at the continuous band's edge
   with the innermost row's duration (below 58.8 Hz / above 61.2 Hz after
