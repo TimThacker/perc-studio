@@ -7,6 +7,15 @@
 | **Status** | **Adopted (PUCT-approved, final)** |
 | **Primary source** | ERCOT NOGRR282, "Large Electronic Load Ride-Through Requirements," Nodal Operating Guide §2.14, Table A — filed Nov 14, 2025 |
 
+> **These are the numbers of the November 14, 2025 filing, not of the approved rule.**
+> NOGRR282 changed before the PUCT approved it on July 9, 2026 (effective
+> August 1, 2026). The approved rule uses 0.35 pu for the deepest voltage tier,
+> 1.0 s for the 1.10-1.20 pu band, a 150% current limit and a 2 s recovery
+> window, and it is in Nodal Operating Guide §2.15, not §2.14. For current
+> ERCOT requirements use [ERCOT NOG 2.15](ercot_nog_2_15.md). This preset is
+> kept unchanged so that existing cases and reports can be reproduced. Where
+> this page says "final" or "approved", read it as describing the filing.
+
 ## Summary
 
 ERCOT's ride-through requirement for **Large Electronic Loads (LELs)** —

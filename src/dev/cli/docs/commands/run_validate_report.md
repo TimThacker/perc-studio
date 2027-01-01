@@ -32,7 +32,7 @@ The scenario comes from one of three places:
 | `--out FILE` | Write the result JSON here. It is always in `data.result`. |
 
 A frequency event gives the result a `frequency_hz` series and a `trip_type` of `underfrequency`/`overfrequency`;
-`validate results` then checks it against the preset's frequency table (only `pjm_lcl` and `nerc_prc029` publish one;
+`validate results` then checks it against the preset's frequency table (only `ercot_nog_2_15`, `pjm_lcl` and `nerc_prc029` publish one;
 others exit 2).
 
 The result's `metadata.scenario` carries the scenario that produced it, so `validate results` and `report case` need

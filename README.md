@@ -46,7 +46,7 @@ summarized in the model pages under [docs/user/](docs/user/model_overview.md).
 
 | Feature | What it gives you |
 |---|---|
-| **Ride-through preset library** | Nine explicit, cited presets: three generic tiers (Extended, Standard, Minimal) and utility or grid-operator standards (ERCOT NOGRR282, PJM, MISO, SPP HILL, NERC PRC-029-1 and the NERC LLWG SAR proposal). Each preset has a page with its source, envelope plots and CON mapping. |
+| **Ride-through preset library** | Ten explicit, cited presets: three generic tiers (Extended, Standard, Minimal) and utility or grid-operator standards (ERCOT NOG 2.15 and the earlier NOGRR282 filing, PJM, MISO, SPP HILL, NERC PRC-029-1 and the NERC LLWG SAR proposal). Each preset has a page with its source, envelope plots and CON mapping. |
 | **Multiple load models** | Four PSS/E models today: PERC1 DLL (PSS/E 34/35), PERC1 standard (PSS/E 36.5+), PERC2 standard (36.7) and PERC2 DLL v2.3 (34-36). Choose one per block; presets are carried over to each model as fully as the model allows, and the editor says what is left out. |
 | **Facility composition** | Split a facility across IT/UPS, cooling VFD, conventional cooling motors and other load. Each block has its own model, preset, operating mode and editable parameters. |
 | **Full parameter editing** | Every CON is editable, grouped into voltage ride-through, frequency ride-through, trip and reconnect fractions, ZIP exponents, current limits and other. Edited rows are marked and revert individually. Hovering a label shows its CON name. |

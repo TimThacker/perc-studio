@@ -19,10 +19,16 @@ regulator.
 | Minimal / unknown | Generic | Adopted (internal) | [minimal.md](minimal.md) |
 | SPP (HILL ride-through curve) | Grid operator standard | Adopted (published) | [spp_hill.md](spp_hill.md) |
 | ERCOT (NOGRR282) | Grid operator standard | **Adopted (PUCT-approved)** | [ercot_nogrr282.md](ercot_nogrr282.md) |
+| ERCOT NOG 2.15 (NOGRR282 as approved) | Grid operator standard | **Adopted (PUCT-approved)**, in force since Aug 1, 2026 | [ercot_nog_2_15.md](ercot_nog_2_15.md) |
 | PJM (LCL proposal) | Grid operator standard | Proposed | [pjm_lcl.md](pjm_lcl.md) |
 | MISO (draft) | Grid operator standard | Draft | [miso_draft.md](miso_draft.md) |
 | NERC LLWG SAR (pre-standard proposal) | Grid operator standard | Proposed (pre-standard) | [nerc_llwg_sar.md](nerc_llwg_sar.md) |
 | NERC PRC-029-1 (IBR reference) | Grid operator standard | **Adopted (FERC-approved)**, generator/IBR-side | [nerc_prc029.md](nerc_prc029.md) |
+
+**Two ERCOT presets.** Use `ERCOT NOG 2.15` for the rule in force.
+`ERCOT (NOGRR282)` carries the numbers of the November 2025 filing, several of
+which changed before approval. It is kept so that earlier cases can be
+reproduced.
 
 "Adopted" here means the cited entity has formally adopted or published the
 requirement (PUCT-approved guide language, a filed/published requirements
@@ -119,11 +125,12 @@ limit and a minimum ride-through time.
 
 | Preset | Table |
 |---|---|
+| ERCOT NOG 2.15 | 58.8-61.2 Hz continuous; 299 s down to 57.5 Hz / up to 63.0 Hz |
 | PJM (LCL proposal) | 58.8-61.2 Hz continuous; 299 s down to 57.0 Hz / up to 61.8 Hz |
 | NERC PRC-029-1 | Same numbers, from Attachment 2, Table 3 |
 
 SPP (a 58.8-61.2 Hz continuous band only), MISO (a 57.5-61.2 Hz band) and
-ERCOT (asymmetric limits without durations) are recorded on their own pages
+the ERCOT filing of 2025 (asymmetric limits without durations) are recorded on their own pages
 but are not complete enough to encode. Those presets, like the generic tiers,
 keep PERC1's vendor-typical frequency settings: trip below 58.0 Hz or above
 62.0 Hz after 100 s.
@@ -153,6 +160,7 @@ behavior" section; this table is the cross-standard summary:
 |---|---|---|---|---|---|
 | [SPP HILL](spp_hill.md) | Not standardized - app default (1.00) | Not standardized - app default (1.00) | Not standardized - app default (0.0 s) | **Standardized: 0.083 s** (5 cycles) | 0.083 s, ≥90% within |
 | [ERCOT NOGRR282](ercot_nogrr282.md) | Not standardized - app default (1.00) | Not standardized - app default (1.00) | App-derived split (0.917 s) | **App's ramp-rate benchmark: 0.083 s** | 1.0 s, ≥90% within (standardized) |
+| [ERCOT NOG 2.15](ercot_nog_2_15.md) | Not standardized - app default (1.00) | Not standardized - app default (1.00) | Not standardized - app default (0.0 s) | **App's ramp-rate benchmark: 0.083 s** | 0.083 s. The rule's limits (≥90% within 2 s, or 0.5 s after a transfer) are performance requirements and do not set these CONs |
 | [PJM LCL](pjm_lcl.md) | Not standardized for IT; VFD full-trip is an explicit PJM allowance - app default (1.00) | Not standardized - app default (1.00) | App-derived split (1.917 s) | **App's ramp-rate benchmark: 0.083 s** | 2.0 s, ≥90% within (standardized) |
 | [MISO draft](miso_draft.md) | Not standardized - app default (1.00) | Not standardized - app default (1.00) | App-derived split (0.917 s) | **App's ramp-rate benchmark: 0.083 s** | 1.0 s, ≥90% within (standardized) |
 | [NERC LLWG SAR](nerc_llwg_sar.md) | Not specified anywhere - app default (1.00) | Not specified anywhere - app default (1.00) | Not specified anywhere - app default, ERCOT-derived split (0.917 s) | **App's ramp-rate benchmark: 0.083 s** | 1.0 s, not specified anywhere - borrowed from ERCOT |

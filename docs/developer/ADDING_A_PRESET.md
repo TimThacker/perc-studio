@@ -56,6 +56,13 @@ way except that one deliberately-different value (repeated into its own
 stages 2-4 too - see `_generic_bundles()`'s docstring). If you're adding a
 utility/RTO/ISO standard, you almost certainly want `_standard_preset()`.
 
+Encode only what the source publishes as a setting. A voltage or frequency
+table is. A limit on what the facility does as a whole (recovery time, current,
+number of sags) is a performance requirement: put it in `recovery`,
+`overcurrent_pu` and the preset's page, and leave `tdra`, `rampa` and `ipmaxa`
+at the app defaults. `ercot_nog_2_15` is the example to copy. Older presets
+derive `tdra` or `ipmaxa` from such limits and say so on their pages.
+
 Once added:
 
 - It appears in every workflow's "Ride-through preset" dropdown automatically
@@ -69,6 +76,11 @@ Once added:
   docs" link picks it up automatically too - `ui/main_window.py` looks it up by preset id,
   no code change needed there either.
 - Add a row to the library table in `docs/user/presets/README.md`.
+- Add the preset to the golden files (`UPDATE_GOLDEN=1 uv run pytest
+  tests/test_model_regression.py`) and check in the diff that lines were only
+  added. A new preset must not move an existing one.
+- If a standard is revised, add a new preset and point the old page to it. Do
+  not edit numbers that existing cases rely on.
 
 See [`docs/developer/PERC1_MODEL.md`](PERC1_MODEL.md) for what each CON in
 `it_bundle`/`vfd_bundle` means, and the "Trip fraction, reconnect fraction,

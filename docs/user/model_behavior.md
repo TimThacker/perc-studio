@@ -131,6 +131,7 @@ current limit is on a base of MW/`LFM` (with `LFM` = 0.8 in every preset).
 - Generic tiers with `IPMAXA = 1.0`: the limit binds below 0.80 pu.
 - ERCOT (`IPMAXA = 1.25`): below 0.64 pu. At 0.30 pu the block draws
   0.47 pu, not 1.0.
+- ERCOT NOG 2.15 (`IPMAXA = 1.0`): below 0.80 pu.
 - PJM (`IPMAXA = 1.5`): below 0.53 pu.
 - Constant-current blocks (`NPA = 1`) draw P = V, and constant-impedance
   blocks (`NPA = 2`) P = V²; neither reaches the limit in a sag.
@@ -209,7 +210,7 @@ Some presets trip at a **steady** voltage, with no disturbance:
 | Preset | Trips at a steady voltage of |
 |---|---|
 | Minimal / unknown | above 1.05 pu, immediately (its stages 2-4 are 1.05 pu with no delay) |
-| ERCOT, SPP, MISO, NERC LLWG SAR | 0.90 pu or below, after 2.0 s (`VDPA = 0.90` is their continuous floor) |
+| ERCOT (both presets), SPP, MISO, NERC LLWG SAR | 0.90 pu or below, after 2.0 s (`VDPA = 0.90` is their continuous floor) |
 | NERC PRC-029-1 | 0.90 pu or below, after 6.0 s |
 | Standard, Extended, PJM | neither case |
 

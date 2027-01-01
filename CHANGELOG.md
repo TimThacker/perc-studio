@@ -7,6 +7,15 @@ build.
 
 ## Unreleased
 
+### User-facing
+
+- **New preset: ERCOT NOG 2.15 (NOGRR282 as approved).** The voltage and frequency ride-through tables of ERCOT Nodal
+  Operating Guide §2.15 and §2.6.4, in force since August 1, 2026. They differ from the November 2025 filing that the
+  existing ERCOT (NOGRR282) preset carries: deepest voltage tier 0.35 pu (was 0.20), 1.0 s at 1.10-1.20 pu (was
+  2.0 s), and a full frequency table (57.5-63.0 Hz for 299 s). The rule's recovery time and current limits are
+  documented as performance requirements and do not set `TDRA`, `RAMPA` or `IPMAXA`. The existing preset is unchanged,
+  and its page now points to the new one.
+
 ### Developer
 
 - Every built-in load model is one package with the same files and public names (`cons.py`: `CON_NAMES`,
@@ -32,6 +41,7 @@ build.
   `CON_NAMES` before `DEFAULT_CONS` before `DISPLAY_FIELDS` in every `cons.py`, the same header constants and
   `strip_comments` in every `dyr.py`, `flag_on` only in `cons.py`, and the same internal simulator names. Nothing a user sees changes: CON names, defaults, `.dyr` text and
   simulated responses are identical to 1.2.1.
+- New tests check that every preset entry and every preset page has the same structure (`tests/test_ridethrough_presets.py`).
 
 ## 1.2.1 - 2026-10-26
 

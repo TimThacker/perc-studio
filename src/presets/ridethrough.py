@@ -626,6 +626,52 @@ RIDE_THROUGH_PRESETS: dict[str, RideThroughPreset] = {
         fcease=1.00, vrpa=1.00, tdra=1.0 - REALISTIC_POWER_ELECTRONICS_RAMP_S, rampa=REALISTIC_POWER_ELECTRONICS_RAMP_S,
         frecon=1.00, npa=0, nqa=0, ipmaxa=1.25,
     ),
+    "ercot_nog_2_15": _standard_preset(
+        id="ercot_nog_2_15",
+        label="ERCOT NOG 2.15 (NOGRR282 as approved)",
+        short_source="ERCOT Nodal Operating Guide §2.15 and §2.6.4, Table A (Dec 1, 2026)",
+        status="Adopted (PUCT-approved)",
+        citation="ERCOT Nodal Operating Guide, Section 2 (Dec 1, 2026), §2.15 \"Voltage "
+        "Ride-Through Requirements for Large Computational Loads\" and §2.6.4 \"Frequency "
+        "Ride-Through Requirements for Large Computational Loads\", Table A of each - read "
+        "directly from the guide text and checked against the PUCT Report for NOGRR282 "
+        "(approved Jul 9, 2026, effective Aug 1, 2026). Supersedes the numbers of the "
+        "Nov 14, 2025 filing that the ERCOT (NOGRR282) preset carries. "
+        "See this preset's page in the Documentation tab.",
+        envelope=[
+            RideThroughStep(0.35, 0.15),
+            RideThroughStep(0.50, 0.25),
+            RideThroughStep(0.80, 0.50),
+            RideThroughStep(0.90, 2.00),
+            RideThroughStep(1.10, None),
+        ],
+        overvoltage_envelope=[
+            RideThroughStep(1.10, None),
+            RideThroughStep(1.20, 1.00),
+        ],
+        overcurrent_pu=1.50,
+        recovery="Must return to >=90% of pre-disturbance P within 2 s of V returning above "
+        "0.9 pu; a load-transfer scheme (V<0.8 pu) must begin returning within 0.25 s and "
+        "reach >=90% within 0.5 s. Current during an undervoltage disturbance must not exceed "
+        "150% of normal max, for at most 0.5 s. These are facility performance requirements, "
+        "not CON values.",
+        # TDRA=0.0/RAMPA=0.083/IPMAXA=1.0: app defaults. §2.15 limits the facility's recovery
+        # time and current; it does not publish a reconnect delay, a ramp or a current-limit
+        # setting, so none of them is derived from those limits - see
+        # docs/user/presets/ercot_nog_2_15.md's "Reconnection behavior" section.
+        # VDPA/DMA/VDUA/TDUA are all derived from envelope/overvoltage_envelope above.
+        fcease=1.00, vrpa=0.90, tdra=0.0, rampa=REALISTIC_POWER_ELECTRONICS_RAMP_S, frecon=1.00, npa=0, nqa=0,
+        frequency_ride_through=FrequencyRideThrough(
+            continuous_low_hz=58.8,
+            continuous_high_hz=61.2,
+            underfrequency=(FrequencyBand(57.5, 299.0),),
+            overfrequency=(FrequencyBand(63.0, 299.0),),
+            source="ERCOT Nodal Operating Guide §2.6.4, Table A (Dec 1, 2026): > 63.0 Hz may trip; "
+            "61.2-63.0 Hz 299 s; 58.8-61.2 Hz continuous; 57.5-58.8 Hz 299 s; < 57.5 Hz may trip. "
+            "Consumption should stay within 10% of pre-disturbance level. See this preset's page "
+            "in the Documentation tab.",
+        ),
+    ),
     "pjm_lcl": _standard_preset(
         id="pjm_lcl",
         label="PJM (LCL proposal)",

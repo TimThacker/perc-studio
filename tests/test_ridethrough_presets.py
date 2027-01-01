@@ -130,7 +130,7 @@ def test_presets_without_a_frequency_table_keep_vendor_frequency_defaults():
     from load_models.perc1_dll.cons import FIXED_DEFAULTS as PERC1_FIXED_DEFAULTS
 
     with_table = {pid for pid, p in RIDE_THROUGH_PRESETS.items() if p.frequency_ride_through}
-    assert with_table == {"pjm_lcl", "nerc_prc029"}
+    assert with_table == {"ercot_nog_2_15", "pjm_lcl", "nerc_prc029"}
     for pid, preset in RIDE_THROUGH_PRESETS.items():
         if pid in with_table:
             continue
@@ -178,3 +178,76 @@ def test_every_preset_page_embeds_current_voltage_and_frequency_figures():
             assert f"../figures/{figure}" in page, (preset.id, figure)
             assert (docs / "figures" / figure).is_file(), figure
         assert "## Frequency ride-through" in page, preset.id
+
+
+def test_ercot_nog_2_15_matches_the_approved_tables():
+    """ERCOT Nodal Operating Guide (Dec 1, 2026), §2.15 Table A and §2.6.4 Table A."""
+    preset = RIDE_THROUGH_PRESETS["ercot_nog_2_15"]
+    bundle = preset.it_bundle
+
+    assert (bundle["VDPA"], bundle["DMA"]) == (0.90, 2.00)
+    assert (bundle["VDPA1"], bundle["DMA1"]) == (0.80, 0.50)
+    assert (bundle["VDPA2"], bundle["DMA2"]) == (0.50, 0.25)
+    assert (bundle["VDPA3"], bundle["DMA3"]) == (0.35, 0.15)
+    assert (bundle["VDUA"], bundle["TDUA"]) == (1.10, 1.00)
+    for stage in ("1", "2", "3"):
+        assert (bundle[f"VDUA{stage}"], bundle[f"TDUA{stage}"]) == (1.20, 0.0)
+    assert (bundle["FUFTP1"], bundle["TUFTP1"]) == (58.8, 299.0)
+    assert (bundle["FOFTP1"], bundle["TOFTP1"]) == (61.2, 299.0)
+    table = preset.frequency_ride_through
+    assert (table.bound("under", 100.0), table.bound("over", 100.0)) == (57.5, 63.0)
+
+
+def test_ercot_nog_2_15_performance_limits_do_not_set_cons():
+    """The 150 % current and 2 s / 0.5 s recovery limits constrain the facility; they are not equipment settings. The
+    app defaults used instead must still satisfy them."""
+    preset = RIDE_THROUGH_PRESETS["ercot_nog_2_15"]
+    bundle = preset.it_bundle
+
+    assert preset.overcurrent_pu == 1.50
+    assert bundle["IPMAXA"] == 1.0
+    assert bundle["IPMAXA"] / bundle["LFM"] <= preset.overcurrent_pu
+    assert bundle["TDRA"] <= 0.25
+    assert bundle["TDRA"] + bundle["RAMPA"] <= 0.5
+
+
+def test_the_2025_ercot_filing_preset_is_kept():
+    preset = RIDE_THROUGH_PRESETS["ercot_nogrr282"]
+    assert [(s.voltage_pu, s.min_duration_s) for s in preset.envelope] == [
+        (0.20, 0.15), (0.50, 0.25), (0.80, 0.50), (0.90, 2.00), (1.10, None)]
+    assert preset.it_bundle["IPMAXA"] == 1.25
+
+
+def test_every_preset_entry_has_the_standard_form():
+    """One form for every entry: the key is the id, labels and plot titles are unique, and the citation sends the
+    reader to the preset's page."""
+    from preview.style import short_label
+
+    for key, preset in RIDE_THROUGH_PRESETS.items():
+        assert key == preset.id
+        assert preset.status.split(" ")[0] in ("Adopted", "Proposed", "Draft"), key
+        assert preset.citation and preset.recovery, key
+        if preset.category == "Grid operator standard":
+            assert preset.citation.endswith("this preset's page in the Documentation tab."), key
+            assert preset.it_bundle == preset.vfd_bundle, key
+    labels = [p.label for p in RIDE_THROUGH_PRESETS.values()]
+    assert len(set(labels)) == len(labels)
+    short = [short_label(label) for label in labels]
+    assert len(set(short)) == len(short), short
+
+
+def test_every_preset_page_has_the_standard_sections():
+    from pathlib import Path
+
+    common = ["Summary", "Ride-through envelope", "Overcurrent limit", "Post-disturbance recovery requirement",
+              "Frequency ride-through", "Plots", "How this maps to the exported PERC1 CONs", "Known caveats / limitations"]
+    standard = [*common[:1], "Primary source", *common[1:4],
+                "Reconnection behavior (trip fraction, reconnect fraction, timing)", *common[4:]]
+    docs = Path(__file__).resolve().parents[1] / "docs" / "user" / "presets"
+    index = (docs / "README.md").read_text(encoding="utf-8")
+    for preset in RIDE_THROUGH_PRESETS.values():
+        lines = (docs / f"{preset.id}.md").read_text(encoding="utf-8").splitlines()
+        sections = [line[3:] for line in lines if line.startswith("## ") and line != "## Applicability"]
+        assert sections == (common if preset.category == "Generic" else standard), preset.id
+        assert f"| **Preset ID** | `{preset.id}` |" in lines, preset.id
+        assert f"[{preset.id}.md]({preset.id}.md)" in index, preset.id

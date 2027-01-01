@@ -16,7 +16,7 @@ $ perc-studio presets list --with-frequency
 ```
 
 `--category` is `Generic` or `Grid operator standard`; `--with-frequency` keeps only presets that publish a frequency
-ride-through table (`pjm_lcl`, `nerc_prc029`). Each entry has `id`, `label`, `category`, `status`
+ride-through table (`ercot_nog_2_15`, `pjm_lcl`, `nerc_prc029`). Each entry has `id`, `label`, `category`, `status`
 (`Adopted (PUCT-approved)`, `Proposed`, `Draft`, ...), `short_source` and `has_frequency_table`.
 
 ```bash
